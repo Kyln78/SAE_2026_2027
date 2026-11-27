@@ -1,6 +1,7 @@
 <?php
 require 'includes/auth.php';
 require 'includes/db.php';
+require 'includes/captcha.php';
 
 if (estConnecte()) {
     header('Location: index.php');
@@ -22,6 +23,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $erreur = 'Veuillez remplir tous les champs.';
     } elseif ($mdp !== $mdp2) {
         $erreur = 'Les mots de passe ne correspondent pas.';
+    } elseif (!verifierCaptcha($_POST['g-recaptcha-response'] ?? '')) {
+        $erreur = 'Veuillez valider le captcha.';
     } else {
         $connexion = connecter();
         if (!$connexion) {
@@ -67,9 +70,12 @@ include 'includes/header.php';
             <label for="password2">Confirmer le mot de passe :</label><br>
             <input type="password" id="password2" name="password2" minlength="6" required><br><br>
 
+            <div class="g-recaptcha" data-sitekey="<?= e(RECAPTCHA_SITE_KEY) ?>"></div><br>
+
             <button type="submit">Créer mon compte</button>
         </fieldset>
     </form>
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
 
     <p>Déjà inscrit ? <a href="connexion.php">Se connecter</a></p>
 </main>
