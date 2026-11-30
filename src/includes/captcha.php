@@ -1,6 +1,6 @@
 <?php
-const RECAPTCHA_SITE_KEY   = 'CLE_SITE';
-const RECAPTCHA_SECRET_KEY = 'CLE_SECRETE';
+const RECAPTCHA_SITE_KEY   = '6Lf6_jQuAAAAAIQRTzOJEYXcdBOJodiJrzykMYNb';
+const RECAPTCHA_SECRET_KEY = '6Lf6_jQuAAAAAMaX8ByuIEFSiHMIew0b49tcAWPW';
 
 function verifierCaptcha(?string $reponse): bool
 {
