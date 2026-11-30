@@ -43,9 +43,12 @@ $e = $enigmes[$id] ?? null;
     <div class="enigme-barre"><span id="barre"></span></div>
 
     <form id="formulaire" class="enigme-form" autocomplete="off">
-        <input type="text" id="reponse" placeholder="Votre réponse" autofocus>
-        <button type="submit" id="valider">Valider</button>
+        <div class = "centre">
+            <input type="text" id="reponse" placeholder="Votre réponse" autofocus>
+            <button type="submit" id="valider" style = "margin-left: 10px ">Valider</button>
+        </div>
     </form>
+
     <div id="message" class="enigme-message"></div>
 
     <script>
