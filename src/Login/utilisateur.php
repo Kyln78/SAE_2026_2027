@@ -1,5 +1,5 @@
 <?php
-require 'includes/auth.php';
+require '../includes/auth.php';
 
 if (!estConnecte() || $_SESSION['role'] !== 'user') {
     header('Location: connexion.php');
@@ -8,7 +8,8 @@ if (!estConnecte() || $_SESSION['role'] !== 'user') {
 
 $titre = 'MBC – Mon espace';
 $page  = '';
-include 'includes/header.php';
+$racine = '../';
+include '../includes/header.php';
 ?>
 
 <main>
@@ -17,4 +18,4 @@ include 'includes/header.php';
     <p><a href="deconnexion.php">Se déconnecter</a></p>
 </main>
 
-<?php include 'includes/footer.php'; ?>
+<?php include '../includes/footer.php'; ?>

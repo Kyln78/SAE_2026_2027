@@ -1,7 +1,7 @@
 <?php
-require 'includes/auth.php';
-require 'includes/db.php';
-require 'includes/captcha.php';
+require '../includes/auth.php';
+require '../includes/db.php';
+require '../includes/captcha.php';
 
 if (estConnecte()) {
     header('Location: index.php');
@@ -9,7 +9,8 @@ if (estConnecte()) {
 }
 
 $titre = 'MBC – Inscription';
-$page  = 'connexion';
+$page  = 'inscription';
+$racine = '../';
 
 $erreur = '';
 $identifiant = trim($_GET['identifiant'] ?? ''); // Récupère l'identifiant depuis l'URL si disponible, sinon une chaîne vide
@@ -47,7 +48,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-include 'includes/header.php';
+include '../includes/header.php';
 ?>
 
 <main>
@@ -80,4 +81,4 @@ include 'includes/header.php';
     <p>Déjà inscrit ? <a href="connexion.php">Se connecter</a></p>
 </main>
 
-<?php include 'includes/footer.php'; ?>
+<?php include '../includes/footer.php'; ?>

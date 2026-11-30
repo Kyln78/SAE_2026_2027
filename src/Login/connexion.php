@@ -1,9 +1,10 @@
 <?php
-require 'includes/auth.php';
-require 'includes/db.php';
+require '../includes/auth.php';
+require '../includes/db.php';
 
 $titre = 'MBC – Connexion';
 $page  = 'connexion';
+$racine = '../';
 
 $erreur = '';
 $compteInexistant = false;
@@ -37,7 +38,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !estConnecte()) {
     }
 }
 
-include 'includes/header.php';
+include '../includes/header.php';
 ?>
 
 <main>
@@ -82,4 +83,4 @@ include 'includes/header.php';
     <?php endif; ?>
 </main>
 
-<?php include 'includes/footer.php'; ?>
+<?php include '../includes/footer.php'; ?>
