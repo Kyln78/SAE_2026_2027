@@ -4,7 +4,7 @@ require '../includes/db.php';
 require '../includes/captcha.php';
 
 if (estConnecte()) {
-    header('Location: index.php');
+    header('Location: ../index.php');
     exit;
 }
 
