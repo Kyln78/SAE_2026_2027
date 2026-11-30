@@ -5,9 +5,9 @@ $racine = $racine ?? '';
 $liens = [
         'index'     => ['libelle' => 'Accueil',        'url' => 'index.php'],
         'module'    => ['libelle' => 'Modules de jeu', 'url' => 'module.php'],
-        'profil'    => ['libelle' => 'Profil',         'url' => '/login/profil.php'],
-        'connexion' => ['libelle' => 'Connexion',      'url' => '/login/connexion.php'],
-        'incription' => ['libelle' => 'Incription',      'url' => '/login/inscription.php'],
+        'profil'    => ['libelle' => 'Profil',         'url' => '/Login/profil.php'],
+        'connexion' => ['libelle' => 'Connexion',      'url' => '/Login/connexion.php'],
+        'incription' => ['libelle' => 'Incription',      'url' => '/Login/inscription.php'],
 ];
 ?>
 <!DOCTYPE html>
