@@ -2,7 +2,7 @@
 require 'includes/auth.php';
 
 if (!estConnecte()){
-    header('Location: connexion.php');
+    header('Location: Login/connexion.php');
     exit;
 }
 $titre = 'MBC – Accueil';
