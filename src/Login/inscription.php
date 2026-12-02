@@ -88,7 +88,41 @@ include '../includes/header.php';
                 { type: "étoile", symbole: "⭐" },
                 { type: "fusée", symbole: "🚀" },
                 { type: "fleur", symbole: "🌸" },
-                { type: "pizza", symbole: "🍕" }
+                { type: "pizza", symbole: "🍕" },
+                { type: "chien", symbole: "🐶" },
+                { type: "lapin", symbole: "🐰" },
+                { type: "renard", symbole: "🦊" },
+                { type: "ours", symbole: "🐻" },
+                { type: "lion", symbole: "🦁" },
+                { type: "grenouille", symbole: "🐸" },
+                { type: "pingouin", symbole: "🐧" },
+                { type: "papillon", symbole: "🦋" },
+                { type: "pomme", symbole: "🍎" },
+                { type: "banane", symbole: "🍌" },
+                { type: "fraise", symbole: "🍓" },
+                { type: "burger", symbole: "🍔" },
+                { type: "glace", symbole: "🍦" },
+                { type: "gâteau", symbole: "🎂" },
+                { type: "cookie", symbole: "🍪" },
+                { type: "croissant", symbole: "🥐" },
+                { type: "soleil", symbole: "☀️" },
+                { type: "lune", symbole: "🌙" },
+                { type: "arc-en-ciel", symbole: "🌈" },
+                { type: "feu", symbole: "🔥" },
+                { type: "flocon", symbole: "❄️" },
+                { type: "cactus", symbole: "🌵" },
+                { type: "ballon", symbole: "⚽" },
+                { type: "guitare", symbole: "🎸" },
+                { type: "livre", symbole: "📚" },
+                { type: "cadeau", symbole: "🎁" },
+                { type: "couronne", symbole: "👑" },
+                { type: "diamant", symbole: "💎" },
+                { type: "robot", symbole: "🤖" },
+                { type: "fantôme", symbole: "👻" },
+                { type: "vélo", symbole: "🚲" },
+                { type: "avion", symbole: "✈️" },
+                { type: "bateau", symbole: "⛵" },
+                { type: "train", symbole: "🚂" }
             ];
 
             let cibleActuelle = "";
@@ -109,9 +143,8 @@ include '../includes/header.php';
                 cibleActuelle = banqueElements[indexCible].type;
                 document.getElementById("consigne").textContent = `Clique sur tous les : ${cibleActuelle}s`;
 
-                // Grille 5x5 = 25 cases au total
                 const nombreTotalCases = 25;
-                const nombreCibles = 5;
+                const nombreCibles = random_int(2, 25);
 
                 for (let i = 0; i < nombreTotalCases; i++) {
                     let element;
