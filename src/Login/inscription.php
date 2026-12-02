@@ -66,7 +66,8 @@ include '../includes/header.php';
                 <input type="password" id="password" name="password" minlength="6" required><br><br>
 
                 <label for="password2">Confirmer le mot de passe :</label><br>
-                <input type="password" id="password2" name="password2" minlength="6" required><br><br>
+                <input style="margin-bottom: 10px" type="password" id="password2" name="password2" minlength="6" required><br><br>
+
                 <div class="captcha-box" style="margin-bottom: 15px; border: 1px solid #ccc; padding: 10px;">
                     <h3 id="consigne" style="margin-top:0;">Chargement...</h3>
                     <div class="grille" id="grilleCaptcha" style="display: grid; grid-template-columns: repeat(3, 40px); gap: 5px; margin-bottom: 10px;"></div>
@@ -83,7 +84,11 @@ include '../includes/header.php';
                 { type: "chat", symbole: "🐱" },
                 { type: "voiture", symbole: "🚗" },
                 { type: "arbre", symbole: "🌳" },
-                { type: "maison", symbole: "🏠" }
+                { type: "maison", symbole: "🏠" },
+                { type: "étoile", symbole: "⭐" },
+                { type: "fusée", symbole: "🚀" },
+                { type: "fleur", symbole: "🌸" },
+                { type: "pizza", symbole: "🍕" }
             ];
 
             let cibleActuelle = "";
@@ -96,16 +101,27 @@ include '../includes/header.php';
                 resultatDiv.textContent = "";
                 grilleActuelle = [];
 
+                grilleDiv.style.display = "grid";
+                grilleDiv.style.gridTemplateColumns = "repeat(5, 40px)";
+                grilleDiv.style.gap = "5px";
+
                 const indexCible = Math.floor(Math.random() * banqueElements.length);
                 cibleActuelle = banqueElements[indexCible].type;
                 document.getElementById("consigne").textContent = `Clique sur tous les : ${cibleActuelle}s`;
 
-                for (let i = 0; i < 9; i++) {
+                // Grille 5x5 = 25 cases au total
+                const nombreTotalCases = 25;
+                const nombreCibles = 5;
+
+                for (let i = 0; i < nombreTotalCases; i++) {
                     let element;
-                    if (i < 2) {
+                    if (i < nombreCibles) {
                         element = banqueElements[indexCible];
                     } else {
-                        const rand = Math.floor(Math.random() * banqueElements.length);
+                        let rand;
+                        do {
+                            rand = Math.floor(Math.random() * banqueElements.length);
+                        } while (rand === indexCible);
                         element = banqueElements[rand];
                     }
                     grilleActuelle.push(element);
