@@ -81,48 +81,27 @@ include '../includes/header.php';
         </form>
         <script>
             const banqueElements = [
-                { type: "chat", symbole: "🐱" },
-                { type: "voiture", symbole: "🚗" },
-                { type: "arbre", symbole: "🌳" },
-                { type: "maison", symbole: "🏠" },
-                { type: "étoile", symbole: "⭐" },
-                { type: "fusée", symbole: "🚀" },
-                { type: "fleur", symbole: "🌸" },
-                { type: "pizza", symbole: "🍕" },
-                { type: "chien", symbole: "🐶" },
-                { type: "lapin", symbole: "🐰" },
-                { type: "renard", symbole: "🦊" },
-                { type: "ours", symbole: "🐻" },
-                { type: "lion", symbole: "🦁" },
-                { type: "grenouille", symbole: "🐸" },
-                { type: "pingouin", symbole: "🐧" },
-                { type: "papillon", symbole: "🦋" },
-                { type: "pomme", symbole: "🍎" },
-                { type: "banane", symbole: "🍌" },
-                { type: "fraise", symbole: "🍓" },
-                { type: "burger", symbole: "🍔" },
-                { type: "glace", symbole: "🍦" },
-                { type: "gâteau", symbole: "🎂" },
-                { type: "cookie", symbole: "🍪" },
-                { type: "croissant", symbole: "🥐" },
-                { type: "soleil", symbole: "☀️" },
-                { type: "lune", symbole: "🌙" },
-                { type: "arc-en-ciel", symbole: "🌈" },
-                { type: "feu", symbole: "🔥" },
-                { type: "flocon", symbole: "❄️" },
-                { type: "cactus", symbole: "🌵" },
-                { type: "ballon", symbole: "⚽" },
-                { type: "guitare", symbole: "🎸" },
-                { type: "livre", symbole: "📚" },
-                { type: "cadeau", symbole: "🎁" },
-                { type: "couronne", symbole: "👑" },
-                { type: "diamant", symbole: "💎" },
-                { type: "robot", symbole: "🤖" },
-                { type: "fantôme", symbole: "👻" },
-                { type: "vélo", symbole: "🚲" },
-                { type: "avion", symbole: "✈️" },
-                { type: "bateau", symbole: "⛵" },
-                { type: "train", symbole: "🚂" }
+                { type: "chat", symbole: "🐱" }, { type: "voiture", symbole: "🚗" },
+                { type: "arbre", symbole: "🌳" }, { type: "maison", symbole: "🏠" },
+                { type: "étoile", symbole: "⭐" }, { type: "fusée", symbole: "🚀" },
+                { type: "fleur", symbole: "🌸" }, { type: "pizza", symbole: "🍕" },
+                { type: "chien", symbole: "🐶" }, { type: "lapin", symbole: "🐰" },
+                { type: "renard", symbole: "🦊" }, { type: "ours", symbole: "🐻" },
+                { type: "lion", symbole: "🦁" }, { type: "grenouille", symbole: "🐸" },
+                { type: "pingouin", symbole: "🐧" }, { type: "papillon", symbole: "🦋" },
+                { type: "pomme", symbole: "🍎" }, { type: "banane", symbole: "🍌" },
+                { type: "fraise", symbole: "🍓" }, { type: "burger", symbole: "🍔" },
+                { type: "glace", symbole: "🍦" }, { type: "gâteau", symbole: "🎂" },
+                { type: "cookie", symbole: "🍪" }, { type: "croissant", symbole: "🥐" },
+                { type: "soleil", symbole: "☀️" }, { type: "lune", symbole: "🌙" },
+                { type: "arc-en-ciel", symbole: "🌈" }, { type: "feu", symbole: "🔥" },
+                { type: "flocon", symbole: "❄️" }, { type: "cactus", symbole: "🌵" },
+                { type: "ballon", symbole: "⚽" }, { type: "guitare", symbole: "🎸" },
+                { type: "livre", symbole: "📚" }, { type: "cadeau", symbole: "🎁" },
+                { type: "couronne", symbole: "👑" }, { type: "diamant", symbole: "💎" },
+                { type: "robot", symbole: "🤖" }, { type: "fantôme", symbole: "👻" },
+                { type: "vélo", symbole: "🚲" }, { type: "avion", symbole: "✈️" },
+                { type: "bateau", symbole: "⛵" }, { type: "train", symbole: "🚂" }
             ];
 
             let cibleActuelle = "";
@@ -131,6 +110,7 @@ include '../includes/header.php';
             function genererCaptcha() {
                 const grilleDiv = document.getElementById("grilleCaptcha");
                 const resultatDiv = document.getElementById("resultat");
+
                 grilleDiv.innerHTML = "";
                 resultatDiv.textContent = "";
                 grilleActuelle = [];
@@ -141,10 +121,12 @@ include '../includes/header.php';
 
                 const indexCible = Math.floor(Math.random() * banqueElements.length);
                 cibleActuelle = banqueElements[indexCible].type;
+
                 document.getElementById("consigne").textContent = `Clique sur tous les : ${cibleActuelle}s`;
 
                 const nombreTotalCases = 25;
-                const nombreCibles = random_int(2, 25);
+                // Correction : remplacement de random_int(2, 25) par Math.random() (entre 2 et 10 cibles pour que le jeu reste intéressant)
+                const nombreCibles = Math.floor(Math.random() * 9) + 2;
 
                 for (let i = 0; i < nombreTotalCases; i++) {
                     let element;
@@ -160,12 +142,17 @@ include '../includes/header.php';
                     grilleActuelle.push(element);
                 }
 
-                grilleActuelle.sort(() => Math.random() - 0.5);
+                // Mélange aléatoire fiable (algorithme de Fisher-Yates)
+                for (let i = grilleActuelle.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [grilleActuelle[i], grilleActuelle[j]] = [grilleActuelle[j], grilleActuelle[i]];
+                }
 
-                grilleActuelle.forEach((item, index) => {
+                grilleActuelle.forEach((item) => {
                     const caseDiv = document.createElement("div");
                     caseDiv.classList.add("case");
                     caseDiv.textContent = item.symbole;
+
                     caseDiv.style.width = "40px";
                     caseDiv.style.height = "40px";
                     caseDiv.style.display = "flex";
@@ -178,11 +165,7 @@ include '../includes/header.php';
 
                     caseDiv.onclick = function() {
                         caseDiv.classList.toggle("selectionnee");
-                        if (caseDiv.classList.contains("selectionnee")) {
-                            caseDiv.style.backgroundColor = "#d0e8ff";
-                        } else {
-                            caseDiv.style.backgroundColor = "transparent";
-                        }
+                        caseDiv.style.backgroundColor = caseDiv.classList.contains("selectionnee") ? "#d0e8ff" : "transparent";
                     };
 
                     grilleDiv.appendChild(caseDiv);
@@ -192,11 +175,13 @@ include '../includes/header.php';
             function verifierCaptchaJS() {
                 const cases = document.querySelectorAll(".case");
                 const resultatDiv = document.getElementById("resultat");
+                const champValide = document.getElementById("captchaValide");
                 let toutEstBon = true;
 
                 cases.forEach((caseDiv, index) => {
                     const estSelectionnee = caseDiv.classList.contains("selectionnee");
                     const estLaCible = grilleActuelle[index].type === cibleActuelle;
+
                     if (estSelectionnee !== estLaCible) {
                         toutEstBon = false;
                     }
@@ -205,11 +190,11 @@ include '../includes/header.php';
                 if (toutEstBon) {
                     resultatDiv.style.color = "green";
                     resultatDiv.textContent = "Bravo, tu es humain !";
-                    document.getElementById("captchaValide").value = "1";
+                    if (champValide) champValide.value = "1";
                 } else {
                     resultatDiv.style.color = "red";
                     resultatDiv.textContent = "Raté ! Essaie encore.";
-                    document.getElementById("captchaValide").value = "0";
+                    if (champValide) champValide.value = "0";
                     setTimeout(genererCaptcha, 1000);
                 }
             }
