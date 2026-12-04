@@ -1,9 +1,10 @@
 <?php
 require '../includes/auth.php';
 require '../includes/db.php';
+require '../includes/log.php';
 
 if (estConnecte()) {
-    header('Location: index.php');
+    header('Location: ../index.php');
     exit;
 }
 
@@ -40,6 +41,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $erreur = "Erreur lors de la création du compte.";
             } else {
                 connecterUtilisateur((int) $id, $identifiant, 'user', true);
+                ecrireLog('Inscription', 'identifiant=' . $identifiant);
                 header('Location: utilisateur.php');
                 exit;
             }
@@ -125,7 +127,6 @@ include '../includes/header.php';
                 document.getElementById("consigne").textContent = `Clique sur tous les : ${cibleActuelle}s`;
 
                 const nombreTotalCases = 25;
-                // Correction : remplacement de random_int(2, 25) par Math.random() (entre 2 et 10 cibles pour que le jeu reste intéressant)
                 const nombreCibles = Math.floor(Math.random() * 9) + 2;
 
                 for (let i = 0; i < nombreTotalCases; i++) {
@@ -142,7 +143,6 @@ include '../includes/header.php';
                     grilleActuelle.push(element);
                 }
 
-                // Mélange aléatoire fiable (algorithme de Fisher-Yates)
                 for (let i = grilleActuelle.length - 1; i > 0; i--) {
                     const j = Math.floor(Math.random() * (i + 1));
                     [grilleActuelle[i], grilleActuelle[j]] = [grilleActuelle[j], grilleActuelle[i]];

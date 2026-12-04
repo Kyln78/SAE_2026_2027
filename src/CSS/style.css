@@ -657,7 +657,225 @@ body.enigme {
 .enigme-message.ok { color: var(--vert); }
 .enigme-message.ko { color: #ff6b6b; }
 
-/* ---------- Mobile ---------- */
+
+.admin {
+    max-width: 900px;
+    margin: 32px auto 48px;
+    overflow: hidden;
+    background: var(--blanc);
+    border: 1px solid var(--bordure);
+    border-radius: 16px;
+    box-shadow: 0 6px 22px rgba(18, 24, 43, 0.12);
+}
+
+.admin-web { --role: var(--accent);  --role-fonce: #2f45b8; }
+.admin-sys { --role: #10a37f;        --role-fonce: #0b6e55; }
+
+.admin-entete {
+    padding: 26px 32px 22px;
+    color: var(--blanc);
+    background: linear-gradient(135deg, var(--role-fonce), var(--role));
+}
+
+.admin-entete h2 {
+    margin: 10px 0 6px;
+    font-size: 1.7rem;
+    color: var(--blanc);
+}
+
+.admin-entete p {
+    margin: 0;
+    opacity: 0.92;
+}
+
+.admin-entete strong {
+    color: var(--jaune);
+}
+
+.admin-badge {
+    display: inline-block;
+    padding: 3px 14px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--encre);
+    background: var(--jaune);
+    border-radius: 999px;
+}
+
+.admin-corps {
+    padding: 24px 32px 28px;
+}
+
+.admin-corps h3 {
+    margin: 0 0 4px;
+    padding-left: 12px;
+    border-left: 4px solid var(--role);
+}
+
+.admin-aide {
+    margin: 0 0 18px;
+    padding-left: 16px;
+    color: var(--texte-doux);
+}
+
+.admin-vide {
+    padding: 18px;
+    text-align: center;
+    color: var(--texte-doux);
+    background: #f4f6fa;
+    border: 1px dashed var(--bordure);
+    border-radius: 8px;
+}
+
+.admin-message {
+    margin: 0 0 16px;
+    padding: 10px 14px;
+    background: #eef4ff;
+    border-left: 4px solid var(--role);
+    border-radius: 0 8px 8px 0;
+}
+
+.admin-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.admin-stat {
+    padding: 10px 20px;
+    color: var(--texte-doux);
+    background: #f4f6fa;
+    border: 1px solid var(--bordure);
+    border-radius: 12px;
+}
+
+.admin-stat span {
+    margin-right: 4px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--role);
+}
+
+.admin-table {
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--bordure);
+    border-radius: 10px;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.admin-table th {
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--texte-doux);
+    background: #f1f3f8;
+}
+
+.admin-table tbody tr:nth-child(even) {
+    background: #fafbfd;
+}
+
+.admin-table tbody tr:hover {
+    background: #eef1fb;
+}
+
+.admin-table tr:last-child td {
+    border-bottom: none;
+}
+
+.admin-col-action {
+    width: 160px;
+    text-align: right;
+}
+
+.admin-col-action form {
+    margin: 0;
+}
+
+.btn-danger {
+    padding: 7px 16px;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #b91c1c;
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+}
+
+.btn-danger:hover {
+    color: var(--blanc);
+    background: var(--rouge);
+}
+
+/* console du journal d'activité */
+.log-console {
+    max-height: 520px;
+    padding: 10px 0;
+    overflow: auto;
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: #d1d5db;
+    background: #0b1220;
+    border: 1px solid #1f2a44;
+    border-radius: 10px;
+}
+
+.log-ligne {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    padding: 4px 16px;
+    border-left: 3px solid transparent;
+}
+
+.log-ligne:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.log-date   { color: #7c8aa8; white-space: nowrap; }
+.log-ip     { color: #6b7a99; min-width: 100px; }
+.log-user   { color: var(--jaune); min-width: 90px; }
+.log-action { flex: 1; min-width: 180px; color: #e5e7eb; }
+
+.log-ok   { border-left-color: var(--vert); }
+.log-ok .log-action   { color: #7ee2b0; }
+.log-warn { border-left-color: #f59e0b; }
+.log-warn .log-action { color: #fbbf24; }
+.log-ko   { border-left-color: var(--rouge); }
+.log-ko .log-action   { color: #ff7b7b; }
+
+.admin-pied {
+    padding: 16px 32px;
+    text-align: right;
+    background: #f8f9fc;
+    border-top: 1px solid var(--bordure);
+}
+
+.admin-pied a {
+    display: inline-block;
+    padding: 9px 22px;
+    font-weight: 600;
+    color: var(--blanc);
+    text-decoration: none;
+    background: #e74c3c;
+    border-radius: 8px;
+    transition: background 0.15s;
+}
+
+.admin-pied a:hover {
+    color: var(--blanc);
+    background: #c0392b;
+}
+
 
 @media (max-width: 600px) {
     main {
@@ -682,5 +900,25 @@ body.enigme {
 
     .jeu-titre {
         font-size: 1.6rem;
+    }
+
+    .admin {
+        margin: 16px 10px 32px;
+    }
+
+    .admin-entete,
+    .admin-corps,
+    .admin-pied {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    .admin-entete h2 {
+        font-size: 1.35rem;
+    }
+
+    .log-ligne {
+        flex-direction: column;
+        gap: 0;
     }
 }

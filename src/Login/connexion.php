@@ -1,6 +1,7 @@
 <?php
 require '../includes/auth.php';
 require '../includes/db.php';
+require '../includes/log.php';
 
 $titre = 'MBC – Connexion';
 $page  = 'connexion';
@@ -29,8 +30,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !estConnecte()) {
                 $compteInexistant = true;
             } elseif (!password_verify($mdp, $user['password']) && $mdp !== $user['password']) { // Vérifie si le mot de passe saisi correspond au mot de passe haché stocké dans la base de données
                 $erreur = 'Mot de passe incorrect.';
+                ecrireLog('Échec de connexion', 'identifiant=' . $identifiant);
             } else {
                 connecterUtilisateur((int) $user['id'], $identifiant, $user['role'], $souvenir); // Connecte l'utilisateur en stockant son ID et son identifiant dans la session, et prolonge la durée de vie du cookie si nécessaire
+                ecrireLog('Connexion', 'rôle=' . $user['role']);
                 header('Location: ../profil.php');
                 exit;
             }
@@ -49,13 +52,13 @@ include '../includes/header.php';
         <p><a href="deconnexion.php">Se déconnecter</a></p>
     <?php else: ?>
 
-    <?php if ($erreur): ?>
-        <p class="erreur" style="color:#c0392b;"><?= e($erreur) ?></p>
-    <?php endif; ?>
+        <?php if ($erreur): ?>
+            <p class="erreur" style="color:#c0392b;"><?= e($erreur) ?></p>
+        <?php endif; ?>
 
-    <?php if ($compteInexistant): ?>
-        <p class="erreur" style="color:#c0392b;">
-            Aucun compte n'existe avec l'identifiant <?= e($identifiant) ?>.
+        <?php if ($compteInexistant): ?>
+            <p class="erreur" style="color:#c0392b;">
+                Aucun compte n'existe avec l'identifiant <?= e($identifiant) ?>.
                 <a href="inscription.php?identifiant=<?= urlencode($identifiant) ?>">Créer un compte</a>
             </p>
         <?php endif; ?>

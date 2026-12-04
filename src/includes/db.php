@@ -41,6 +41,24 @@ function trouverUtilisateur($connexion, string $identifiant): ?array
     return $row ?: null; // Retourne le tableau associatif si trouvé, sinon null
 }
 
+// Liste des joueurs inscrits (les comptes administrateurs sont exclus)
+function listerJoueurs($connexion): array
+{
+    $res = mysqli_query($connexion, "SELECT id, username FROM utilisateurs WHERE role = 'user' ORDER BY username");
+    return $res ? mysqli_fetch_all($res, MYSQLI_ASSOC) : [];
+}
+
+// Désinscrit un joueur ; ne peut jamais supprimer un compte administrateur
+function supprimerJoueur($connexion, int $id): bool
+{
+    $req = mysqli_prepare($connexion, "DELETE FROM utilisateurs WHERE id = ? AND role = 'user'");
+    mysqli_stmt_bind_param($req, 'i', $id);
+    mysqli_stmt_execute($req);
+    $ok = mysqli_stmt_affected_rows($req) > 0;
+    mysqli_stmt_close($req);
+    return $ok;
+}
+
 function creerUtilisateur($connexion, string $identifiant, string $mdp)
 {
     $hash = password_hash($mdp, PASSWORD_DEFAULT);
