@@ -58,7 +58,7 @@ include 'includes/header.php';
         <div class="admin-entete">
             <span class="admin-badge">Administrateur web</span>
             <h2>Espace administrateur web</h2>
-            <p>Bonjour <strong><?= e($_SESSION['identifiant']) ?></strong>, gérez ici les joueurs de la plateforme.</p>
+            <p>Bonjour <?= e($_SESSION['identifiant']) ?>, gérez ici les joueurs de la plateforme.</p>
         </div>
 
         <div class="admin-corps">
@@ -108,7 +108,7 @@ include 'includes/header.php';
         <div class="admin-entete">
             <span class="admin-badge">Administrateur système</span>
             <h2>Espace administrateur système</h2>
-            <p>Bonjour <strong><?= e($_SESSION['identifiant']) ?></strong>, voici l'activité de la plateforme.</p>
+            <p>Bonjour <?= e($_SESSION['identifiant']) ?>, voici l'activité de la plateforme.</p>
         </div>
 
         <div class="admin-corps">
