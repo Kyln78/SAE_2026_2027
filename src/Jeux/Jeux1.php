@@ -67,6 +67,7 @@ include '../includes/header.php';
         ajusterZones();
 
         startTime = Date.now();
+        fetch('score.php?action=debut', { method: 'POST' });
         clearInterval(timerInterval); 
         document.getElementById('timer').textContent = 0;
 
@@ -85,6 +86,16 @@ include '../includes/header.php';
         fin.textContent = "Bravo ! Toutes les énigmes sont résolues, vous êtes sorti de l'IUT en " + t + " secondes !";
         fin.classList.add('visible');
         fin.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+        fetch('score.php?action=fin', { method: 'POST' })
+            .then(function (r) { return r.json(); })
+            .then(function (d) {
+                if (d.statut === 'ok') {
+                    fin.textContent += d.record ? ' Nouveau record personnel : ' + d.temps + ' s !' : ' (votre record : ' + d.score + ' s)';
+                } else if (d.statut === 'non_connecte') {
+                    fin.textContent += ' Connectez-vous pour enregistrer votre temps au classement.';
+                }
+            });
     }
 
     function enigmeResolue(id) {

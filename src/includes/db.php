@@ -2,8 +2,8 @@
 mysqli_report(MYSQLI_REPORT_OFF);
 
 const DB_HOST = 'localhost';
-const DB_USER = 'mbc_admin';
-const DB_PASS = 'MDP123';
+const DB_USER = 'root';
+const DB_PASS = '';
 const DB_BASE = 'mbc';
 
 function connecter($host = DB_HOST, $user = DB_USER, $pass = DB_PASS, $base = DB_BASE)
@@ -69,4 +69,29 @@ function creerUtilisateur($connexion, string $identifiant, string $mdp)
     $id = mysqli_stmt_insert_id($req); // Récupère l'ID de l'utilisateur nouvellement créé
     mysqli_stmt_close($req); // Ferme la requête préparée pour libérer les ressources
     return $ok ? $id : false; // Retourne l'ID de l'utilisateur si succès, sinon false
+}
+
+function enregistrerTemps($connexion, int $idUtilisateur, int $temps): bool
+{
+    $req = mysqli_prepare($connexion,
+        "UPDATE utilisateurs SET score = ? WHERE id = ? AND role = 'user' AND (score IS NULL OR score > ?)");
+    mysqli_stmt_bind_param($req, 'iii', $temps, $idUtilisateur, $temps); 
+    mysqli_stmt_execute($req);
+    $ok = mysqli_stmt_affected_rows($req) > 0;
+    mysqli_stmt_close($req);
+    return $ok; 
+}
+
+function classement($connexion, int $limite = 20): array
+{
+    $req = mysqli_prepare($connexion,
+        "SELECT username, score FROM utilisateurs
+         WHERE role = 'user' AND score IS NOT NULL
+         ORDER BY score ASC, username ASC LIMIT ?");
+    mysqli_stmt_bind_param($req, 'i', $limite);
+    mysqli_stmt_execute($req);
+    $res  = mysqli_stmt_get_result($req);
+    $rows = mysqli_fetch_all($res, MYSQLI_ASSOC);
+    mysqli_stmt_close($req);
+    return $rows;
 }

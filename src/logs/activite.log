@@ -1,0 +1,20 @@
+[2026-12-07 23:02:55] ::1 | TestOzzip | Inscription | identifiant=TestOzzip
+[2026-12-07 23:03:57] ::1 | TestOzzip | Déconnexion
+[2026-12-07 23:04:03] ::1 | adminweb | Connexion | rôle=adminweb
+[2026-12-07 23:04:06] ::1 | adminweb | Désinscription joueur | id=3
+[2026-12-07 23:04:15] ::1 | adminweb | Déconnexion
+[2026-12-07 23:04:29] ::1 | TestOzzip | Inscription | identifiant=TestOzzip
+[2026-12-07 23:07:23] ::1 | TestOzzip | Fin de partie Jeu 1 | temps=46s
+[2026-12-07 23:08:33] ::1 | TestOzzip | Déconnexion
+[2026-12-07 23:08:50] ::1 | TestOzzip | Inscription | identifiant=TestOzzip
+[2026-12-07 23:09:36] ::1 | TestOzzip | Fin de partie Jeu 1 | temps=32s
+[2026-12-07 23:12:13] ::1 | TestOzzip | Fin de partie Jeu 1 | temps=32s
+[2026-12-07 23:12:19] ::1 | TestOzzip | Déconnexion
+[2026-12-07 23:12:25] ::1 | adminsys | Connexion | rôle=adminsys
+[2026-12-07 23:12:25] ::1 | adminsys | Consultation du journal d'activité
+[2026-12-07 23:12:29] ::1 | adminsys | Déconnexion
+[2026-12-07 23:12:41] ::1 | TestOzzip2 | Inscription | identifiant=TestOzzip2
+[2026-12-07 23:13:14] ::1 | TestOzzip2 | Fin de partie Jeu 1 | temps=30s
+[2026-12-07 23:13:26] ::1 | TestOzzip2 | Déconnexion
+[2026-12-07 23:13:32] ::1 | adminweb | Connexion | rôle=adminweb
+[2026-12-07 23:13:35] ::1 | adminweb | Désinscription joueur | id=4
