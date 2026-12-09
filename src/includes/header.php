@@ -1,15 +1,28 @@
 <?php
+
+require 'auth.php';
+require 'db.php';
+
 $titre = $titre ?? 'MBC – Accueil';
 $page  = $page ?? 'index.php';
 $racine = $racine ?? '';
-$liens = [
-        'index'     => ['libelle' => 'Accueil',        'url' => 'index.php'],
-        'module'    => ['libelle' => 'Modules de jeu', 'url' => 'module.php'],
-        'leaderboard' => ['libelle' => 'Classement',   'url' => 'leaderboard.php'],
-        'profil'    => ['libelle' => 'Profil',         'url' => 'profil.php'],
-        'connexion' => ['libelle' => 'Connexion',      'url' => 'Login/connexion.php'],
-        'incription' => ['libelle' => 'Inscription',      'url' => 'Login/inscription.php'],
-];
+
+$role    = $_SESSION['role'];
+if ($role === 'adminsys') {
+    $liens = [
+            'index'     => ['libelle' => 'Accueil',        'url' => 'index.php'],
+            'profil'    => ['libelle' => 'Profil',         'url' => 'profil.php'],
+    ];
+}else {
+    $liens = [
+            'index' => ['libelle' => 'Accueil', 'url' => 'index.php'],
+            'module' => ['libelle' => 'Modules de jeu', 'url' => 'module.php'],
+            'leaderboard' => ['libelle' => 'Classement', 'url' => 'leaderboard.php'],
+            'profil' => ['libelle' => 'Profil', 'url' => 'profil.php'],
+            'connexion' => ['libelle' => 'Connexion', 'url' => 'Login/connexion.php'],
+            'incription' => ['libelle' => 'Inscription', 'url' => 'Login/inscription.php'],
+    ];
+}
 ?>
 <!DOCTYPE html>
 <html lang="fr">
