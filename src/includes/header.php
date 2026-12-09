@@ -1,19 +1,19 @@
 <?php
 
-require 'auth.php';
-require 'db.php';
+require_once __DIR__ . '/auth.php';
+require_once __DIR__ . '/db.php';
 
 $titre = $titre ?? 'MBC – Accueil';
 $page  = $page ?? 'index.php';
 $racine = $racine ?? '';
 
-$role    = $_SESSION['role'];
+$role = $_SESSION['role'];
 if ($role === 'adminsys') {
     $liens = [
             'index'     => ['libelle' => 'Accueil',        'url' => 'index.php'],
             'profil'    => ['libelle' => 'Profil',         'url' => 'profil.php'],
     ];
-}else {
+}else{
     $liens = [
             'index' => ['libelle' => 'Accueil', 'url' => 'index.php'],
             'module' => ['libelle' => 'Modules de jeu', 'url' => 'module.php'],
