@@ -1,4 +1,12 @@
 <?php
+require_once __DIR__ . '/../includes/auth.php';
+require_once __DIR__ . '/../includes/db.php';
+
+if (!estConnecte()){
+    header('Location: Login/connexion.php');
+    exit;
+}
+
 $titre = 'MBC – Accueil';
 $page = 'index';
 $racine = '../';
